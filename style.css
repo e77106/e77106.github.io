@@ -344,3 +344,5 @@ main{margin:0;padding:28px 16px 44px}main h1{font-size:28px}
 
 .plat{gap:16px}.plat a{width:64px!important;height:64px!important;padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;box-shadow:0 2px 6px rgba(0,0,0,.25)}.plat img{width:64px;height:64px;margin:0;border-radius:50%}
 .pimg.ptall{aspect-ratio:auto}.pimg.ptall img{height:auto}
+
+.ab-c .cap{margin:.5em 0 1.2em;font-size:.95rem;color:#555;text-align:center;font-weight:600}
