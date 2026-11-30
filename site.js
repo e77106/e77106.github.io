@@ -27,3 +27,17 @@
     });
   }, true);
 })();
+
+/* 保護照片與影片：封鎖右鍵、拖曳、長按另存、影片下載鈕 */
+(function(){
+  var M='img,video,picture,svg,canvas,.g,.sf,.pcard,.ncard2';
+  function hit(t){return t&&t.closest&&t.closest(M);}
+  document.addEventListener('contextmenu',function(e){if(hit(e.target))e.preventDefault();},true);
+  document.addEventListener('dragstart',function(e){if(hit(e.target))e.preventDefault();},true);
+  function lock(v){v.setAttribute('controlsList','nodownload noremoteplayback');v.disablePictureInPicture=true;v.setAttribute('disablepictureinpicture','');}
+  function run(){document.querySelectorAll('video').forEach(lock);}
+  if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);
+  var s=document.createElement('style');
+  s.textContent='img,video{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}';
+  document.head.appendChild(s);
+})();
