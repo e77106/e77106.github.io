@@ -75,7 +75,7 @@
 
 /* 追蹤碼（再行銷／流量分析）：填入 ID 就會啟用，空白則不載入 */
 (function(){
-  var T={GA4:'',ADS:'',PIXEL:'997769841028100',CLARITY:'',LINETAG:''};
+  var T={GA4:'',ADS:'',PIXEL:'997769841028100',CLARITY:'znripv8bd1',LINETAG:''};
   if(location.hostname==='localhost')return;
   function js(src){var s=document.createElement('script');s.async=1;s.src=src;document.head.appendChild(s);return s;}
   if(T.GA4||T.ADS){js('https://www.googletagmanager.com/gtag/js?id='+(T.GA4||T.ADS));window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());if(T.GA4)gtag('config',T.GA4);if(T.ADS)gtag('config',T.ADS);}
