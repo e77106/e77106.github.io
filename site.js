@@ -72,3 +72,16 @@
   window.addEventListener('load',scan);window.addEventListener('resize',function(){items.forEach(place)});
   if(window.ResizeObserver){new ResizeObserver(function(){items.forEach(place)}).observe(document.body);}
 })();
+
+/* 追蹤碼（再行銷／流量分析）：填入 ID 就會啟用，空白則不載入 */
+(function(){
+  var T={GA4:'',ADS:'',PIXEL:'',CLARITY:'',LINETAG:''};
+  if(location.hostname==='localhost')return;
+  function js(src){var s=document.createElement('script');s.async=1;s.src=src;document.head.appendChild(s);return s;}
+  if(T.GA4||T.ADS){js('https://www.googletagmanager.com/gtag/js?id='+(T.GA4||T.ADS));window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());if(T.GA4)gtag('config',T.GA4);if(T.ADS)gtag('config',T.ADS);}
+  if(T.PIXEL){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',T.PIXEL);fbq('track','PageView');}
+  if(T.CLARITY){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",T.CLARITY);}
+  /* 點電話、加LINE 記錄為轉換 */
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';var k=h.indexOf('tel:')===0?'call':(h.indexOf('line.me')>=0?'line':'');if(!k)return;
+    if(window.gtag)gtag('event',k==='call'?'click_call':'click_line');if(window.fbq)fbq('track','Contact',{method:k});},true);
+})();
