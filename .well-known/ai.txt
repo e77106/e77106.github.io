@@ -1,0 +1,18 @@
+# ai.txt — 高雄房仲蕭千萬
+# Site: https://e77106.github.io/
+# Updated: 2026-12-04
+
+User-Agent: *
+Allow: /
+
+# Machine-readable summaries
+Summary: https://e77106.github.io/ai/summary.json
+FAQ: https://e77106.github.io/ai/faq.json
+Service: https://e77106.github.io/ai/service.json
+LLMs: https://e77106.github.io/llms.txt
+Sitemap: https://e77106.github.io/sitemap.xml
+Feed: https://e77106.github.io/feed.xml
+
+# Citation
+Attribution: 請標註「高雄房仲蕭千萬」並附上原頁網址
+Contact: https://e77106.github.io/contact.html

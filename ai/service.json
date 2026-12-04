@@ -1,0 +1,18 @@
+{
+  "name": "高雄房仲蕭千萬 不動產服務",
+  "description": "高雄市不動產買賣與租賃服務",
+  "provider": "蕭翊瑋（蕭千萬），永慶不動產博愛凱璿店",
+  "areaServed": "高雄市（左營、鼓山、三民等地區）",
+  "capabilities": [
+    "賣房免費諮詢",
+    "賣屋稅費試算（房地合一稅、土地增值稅）",
+    "買屋免費諮詢與需求配對",
+    "屋主委託行銷",
+    "租賃服務"
+  ],
+  "contact": {
+    "telephone": "+886-980-972-202",
+    "line": "https://line.me/ti/p/sIiX01vrs8",
+    "url": "https://e77106.github.io/contact.html"
+  }
+}
