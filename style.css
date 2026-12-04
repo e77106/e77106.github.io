@@ -185,7 +185,7 @@ main a{color:var(--green)}
 .areas{background:rgba(255,255,255,.9);padding:44px 0 50px}
 .areas h2{margin-top:10px}
 .sub2{color:#333;margin:0 0 18px}
-.agrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 18px}
+ul.agrid{list-style:none;padding:0}.agrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 18px}
 .acard{background:#fff;border:1px solid #dde3ea;padding:14px 16px}
 .acard h3{margin:0 0 6px;font-size:17px;color:#111}.acard p{margin:0;color:#222}.acard .ad{font-size:14px;color:#666;margin-top:6px}
 .acard ul{margin:0;padding-left:18px}.acard em{color:#a51d1d;font-style:normal}

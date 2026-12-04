@@ -42,3 +42,6 @@
 - [Threads @iwei0222](https://www.threads.com/@iwei0222)
 - [TikTok @iwei0222](https://www.tiktok.com/@iwei0222)
 - [Facebook @iwei0222](https://www.facebook.com/iwei0222)
+
+## Optional
+- [完整內容版](https://e77106.github.io/llms-full.txt): 全站各頁文字彙整
