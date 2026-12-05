@@ -107,3 +107,12 @@
   document.addEventListener('copy',function(e){var t=String(window.getSelection()||'');if(t.length<40||!e.clipboardData)return;
     e.clipboardData.setData('text/plain',t+'\n\n——內容出自高雄房仲蕭千萬 '+location.href+'，著作權所有，未經同意禁止轉載。');e.preventDefault();});
 })();
+
+/* 防複製（一般訪客）：圖片禁止右鍵／拖曳，文字禁止複製剪下（輸入框除外） */
+(function () {
+  function ok(e) { var t = e.target; return t && t.closest && t.closest('input,textarea,select,address,[data-copy]'); }
+  document.addEventListener('contextmenu', function (e) { if (e.target && e.target.tagName === 'IMG') e.preventDefault(); });
+  document.addEventListener('dragstart', function (e) { if (e.target && e.target.tagName === 'IMG') e.preventDefault(); });
+  document.addEventListener('copy', function (e) { if (!ok(e)) e.preventDefault(); });
+  document.addEventListener('cut', function (e) { if (!ok(e)) e.preventDefault(); });
+})();
