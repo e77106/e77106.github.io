@@ -1,16 +1,19 @@
-User-agent: *
+# 版權與禁止爬取聲明：本網站內容著作權屬高雄房仲蕭千萬所有。
+# 未經書面同意，禁止以 AI、爬蟲或任何自動化方式大量擷取、下載、重製，或用於 AI 模型訓練。
+# 使用條款與法律責任：https://e77106.github.io/terms.html
+
+# 搜尋引擎：允許收錄
+User-agent: Googlebot
 Allow: /
 
-User-agent: GPTBot
+User-agent: Bingbot
 Allow: /
 
+# AI 搜尋引用（使用者提問時讀取並附上來源連結）：允許
 User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
-Allow: /
-
-User-agent: ClaudeBot
 Allow: /
 
 User-agent: Claude-SearchBot
@@ -22,7 +25,69 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
+# AI 訓練與大量爬取：禁止
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
 User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: FacebookBot
+Disallow: /
+
+User-agent: cohere-ai
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: Omgilibot
+Disallow: /
+
+User-agent: ImagesiftBot
+Disallow: /
+
+User-agent: img2dataset
+Disallow: /
+
+User-agent: Timpibot
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DataForSeoBot
+Disallow: /
+
+# 其他：允許一般瀏覽
+User-agent: *
 Allow: /
 
 Sitemap: https://e77106.github.io/sitemap.xml

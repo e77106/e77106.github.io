@@ -85,3 +85,25 @@
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';var k=h.indexOf('tel:')===0?'call':(h.indexOf('line.me')>=0?'line':'');if(!k)return;
     if(window.gtag)gtag('event',k==='call'?'click_call':'click_line');if(window.fbq)fbq('track','Contact',{method:k});},true);
 })();
+
+
+/* 防爬與防下載：偵測自動化工具即顯示法律警告；擋存檔／原始碼快捷鍵；複製附出處 */
+(function(){
+  var ua=navigator.userAgent||'';
+  var good=/Googlebot|bingbot|Google-InspectionTool|Storebot-Google|AdsBot|Mediapartners|facebookexternalhit|Line\/|LINE|Twitterbot|Slackbot|WhatsApp|TelegramBot|Applebot\//i.test(ua);
+  var bad=!good&&(navigator.webdriver===true||/HeadlessChrome|PhantomJS|Puppeteer|Playwright|Selenium|python|curl|wget|scrapy|httpclient|axios|node-fetch|Go-http|Java\/|libwww|GPTBot|ClaudeBot|CCBot|Bytespider|anthropic-ai|cohere|Diffbot|crawler|spider|scraper/i.test(ua)||(window.outerWidth===0&&window.outerHeight===0));
+  var L='<h2>1. 未經授權侵入或大量爬取</h2><ul><li><b>無故取得電磁紀錄罪（《刑法》第 359 條）</b>：若繞過對方的帳號密碼、驗證碼，或違反網站服務條款大量自動化下載資料庫，可能構成「無故取得他人電腦電磁紀錄」，處 5 年以下有期徒刑、拘役或科或併科 60 萬元以下罰金。</li><li><b>妨害電腦使用罪（《刑法》第 360 條）</b>：若 AI 爬蟲請求頻率過高，導致對方伺服器癱瘓或運作受阻，處 3 年以下有期徒刑、拘役或科或併科 30 萬元以下罰金。</li></ul><h2>2. 內容違法：抓到受保護的機密或著作</h2><ul><li><b>侵害營業秘密（《營業秘密法》第 13-1 條）</b>：若抓取的是對方的客戶名單、底價、未公開研發資料等具有經濟價值且有保密措施的資訊，可處 5 年以下有期徒刑或拘役，得併科 100 萬元以上 1,000 萬元以下罰金。若意圖在境外使用，刑責加重至 1 年以上 10 年以下有期徒刑。</li><li><b>侵害著作權（《著作權法》第 91 條）</b>：若整批搬運對方網站上具有原創性的文章、圖片，或經特殊編排的資料庫（編輯著作），擅自重製可處 3 年以下有期徒刑、拘役，或科或併科 75 萬元以下罰金。</li><li><b>違反個資法（《個人資料保護法》第 19、41、47 條）</b>：若抓取資料中包含自然人姓名、電話、Email 等個人資料並用於行銷或轉賣，非公務機關違法蒐集可處 5 萬元以上 50 萬元以下罰鍰；若有營利或損害他人利益意圖，可處 5 年以下有期徒刑，得併科 100 萬元以下罰金。</li></ul><h2>3. 商業競爭與民事賠償</h2><ul><li><b>違反《公平交易法》（第 25 條）</b>：若直接榨取競爭對手的網站資料作為自家商業服務（例如台灣著名的 Lawsnote 爬取法源資訊資料庫案），主管機關可處 5 萬元以上 2,500 萬元以下罰鍰，並可能面臨民事上數千萬至上億元的損害賠償。</li></ul>';
+  function warn(){
+    var w=document.createElement('div');w.id='scrape-warn';
+    w.setAttribute('style','position:fixed;inset:0;z-index:2147483647;background:#fff;color:#111;overflow:auto;padding:32px 20px;font:16px/1.8 "Noto Sans TC",sans-serif');
+    w.innerHTML='<div style="max-width:860px;margin:auto"><h1 style="color:#b00020;font-size:28px;margin:0 0 12px">⚠ 未經授權侵入或大量爬取</h1><p>系統偵測到您正以自動化程式或 AI 工具存取本網站。本網站內容著作權屬高雄房仲蕭千萬所有，<b>禁止以 AI、爬蟲或任何自動化方式擷取、下載、重製或用於 AI 訓練</b>。本網站設有訪問流量紀錄，違者可能涉及下列法律責任：</p>'+L+'<p style="margin-top:20px">網站使用條款：<a href="https://e77106.github.io/terms.html">e77106.github.io/terms.html</a></p></div>';
+    document.documentElement.appendChild(w);
+    var m=document.querySelector('main')||document.body;if(m)Array.prototype.forEach.call(document.body.children,function(c){if(c.id!=='scrape-warn')c.style.display='none'});
+  }
+  if(bad){if(document.body)warn();else document.addEventListener('DOMContentLoaded',warn);}
+  document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase();
+    if((e.ctrlKey||e.metaKey)&&(k==='s'||k==='u'||(e.shiftKey&&(k==='i'||k==='j'||k==='c'))) || k==='f12'){e.preventDefault();}
+  },true);
+  document.addEventListener('copy',function(e){var t=String(window.getSelection()||'');if(t.length<40||!e.clipboardData)return;
+    e.clipboardData.setData('text/plain',t+'\n\n——內容出自高雄房仲蕭千萬 '+location.href+'，著作權所有，未經同意禁止轉載。');e.preventDefault();});
+})();
