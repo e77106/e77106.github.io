@@ -11,7 +11,7 @@
 - [凱璿的優勢](https://e77106.github.io/team.html): 永慶不動產博愛凱璿店九項優勢
 - [如何行銷](https://e77106.github.io/marketing.html): 開發DM、派報、屋況整理、拜地基主等賣屋行銷做法與影片
 - [買賣流程](https://e77106.github.io/guide.html): 高雄買屋與賣屋的一般流程與常見問題
-- [媒體報導](https://e77106.github.io/media.html): CNEWS 匯流新聞網 2022 年報導與社群影音
+- [媒體報導](https://e77106.github.io/media.html): CNEWS 匯流新聞網 2025、2022 年報導，中時新聞網 2022 年報導
 - [最新動態](https://e77106.github.io/news.html): 短影音動態
 - [物件介紹](https://e77106.github.io/listings.html): 物件影片與成交紀錄
 - [獲獎紀錄](https://e77106.github.io/awards.html): 頒獎、獎帶與上台照片
