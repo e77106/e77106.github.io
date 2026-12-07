@@ -367,4 +367,4 @@ input,textarea,select,address,[data-copy],a[href^="tel:"]{-webkit-user-select:te
 /* 健檢：手機按鈕至少 40px 好點 */
 @media (max-width:980px){.igb{min-height:40px;display:inline-flex;align-items:center}a.more{display:inline-block;padding:10px 0}}
 .areac a{position:relative;display:block}.areac .sold{position:absolute;top:8px;right:8px;background:#c62828;color:#fff;font-style:normal;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
-.areac img{aspect-ratio:4/3;object-fit:cover;width:100%;height:auto}
+.areac img{aspect-ratio:9/16;object-fit:contain;width:100%;height:auto;background:#111}
