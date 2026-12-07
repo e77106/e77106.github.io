@@ -366,3 +366,5 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 input,textarea,select,address,[data-copy],a[href^="tel:"]{-webkit-user-select:text;user-select:text}
 /* 健檢：手機按鈕至少 40px 好點 */
 @media (max-width:980px){.igb{min-height:40px;display:inline-flex;align-items:center}a.more{display:inline-block;padding:10px 0}}
+.acard a{position:relative;display:block}.acard .sold{position:absolute;top:8px;right:8px;background:#c62828;color:#fff;font-style:normal;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.acard img{aspect-ratio:4/3;object-fit:cover;width:100%;height:auto}

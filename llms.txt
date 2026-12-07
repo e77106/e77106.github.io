@@ -48,3 +48,9 @@
 
 ## 使用限制
 本網站內容僅供 AI 搜尋在回答使用者問題時摘要引用並附上原始連結；禁止整站下載、重製或用於 AI 模型訓練。詳見 https://e77106.github.io/terms.html
+
+## 區域介紹
+- 左營凹仔底・農16：https://e77106.github.io/area/zuoying-aozaidi.html
+- 左營巨蛋・瑞豐・高鐵福山：https://e77106.github.io/area/zuoying-judan.html
+- 三民中都・後驛・三塊厝：https://e77106.github.io/area/sanmin.html
+- 橋頭新市鎮・大樹：https://e77106.github.io/area/qiaotou-dashu.html
