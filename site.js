@@ -90,8 +90,8 @@
 /* 防爬與防下載：偵測自動化工具即顯示法律警告；擋存檔／原始碼快捷鍵；複製附出處 */
 (function(){
   var ua=navigator.userAgent||'';
-  var good=/Googlebot|bingbot|Google-InspectionTool|Storebot-Google|AdsBot|Mediapartners|facebookexternalhit|Line\/|LINE|Twitterbot|Slackbot|WhatsApp|TelegramBot|Applebot\//i.test(ua);
-  var bad=!good&&(navigator.webdriver===true||/HeadlessChrome|PhantomJS|Puppeteer|Playwright|Selenium|python|curl|wget|scrapy|httpclient|axios|node-fetch|Go-http|Java\/|libwww|GPTBot|ClaudeBot|CCBot|Bytespider|anthropic-ai|cohere|Diffbot|crawler|spider|scraper/i.test(ua)||(window.outerWidth===0&&window.outerHeight===0));
+  var good=/Googlebot|bingbot|Google-InspectionTool|Storebot-Google|AdsBot|Mediapartners|facebookexternalhit|Line\/|LINE|Twitterbot|Slackbot|WhatsApp|TelegramBot|Applebot\/|Claude\/|Electron|Instagram|FBAN|FBAV|Line\//i.test(ua);
+  var bad=!good&&(navigator.webdriver===true||/HeadlessChrome|PhantomJS|Puppeteer|Playwright|Selenium|python|curl|wget|scrapy|httpclient|axios|node-fetch|Go-http|Java\/|libwww|GPTBot|ClaudeBot|CCBot|Bytespider|anthropic-ai|cohere|Diffbot|crawler|spider|scraper/i.test(ua));
   var L='<h2>1. 未經授權侵入或大量爬取</h2><ul><li><b>無故取得電磁紀錄罪（《刑法》第 359 條）</b>：若繞過對方的帳號密碼、驗證碼，或違反網站服務條款大量自動化下載資料庫，可能構成「無故取得他人電腦電磁紀錄」，處 5 年以下有期徒刑、拘役或科或併科 60 萬元以下罰金。</li><li><b>妨害電腦使用罪（《刑法》第 360 條）</b>：若 AI 爬蟲請求頻率過高，導致對方伺服器癱瘓或運作受阻，處 3 年以下有期徒刑、拘役或科或併科 30 萬元以下罰金。</li></ul><h2>2. 內容違法：抓到受保護的機密或著作</h2><ul><li><b>侵害營業秘密（《營業秘密法》第 13-1 條）</b>：若抓取的是對方的客戶名單、底價、未公開研發資料等具有經濟價值且有保密措施的資訊，可處 5 年以下有期徒刑或拘役，得併科 100 萬元以上 1,000 萬元以下罰金。若意圖在境外使用，刑責加重至 1 年以上 10 年以下有期徒刑。</li><li><b>侵害著作權（《著作權法》第 91 條）</b>：若整批搬運對方網站上具有原創性的文章、圖片，或經特殊編排的資料庫（編輯著作），擅自重製可處 3 年以下有期徒刑、拘役，或科或併科 75 萬元以下罰金。</li><li><b>違反個資法（《個人資料保護法》第 19、41、47 條）</b>：若抓取資料中包含自然人姓名、電話、Email 等個人資料並用於行銷或轉賣，非公務機關違法蒐集可處 5 萬元以上 50 萬元以下罰鍰；若有營利或損害他人利益意圖，可處 5 年以下有期徒刑，得併科 100 萬元以下罰金。</li></ul><h2>3. 商業競爭與民事賠償</h2><ul><li><b>違反《公平交易法》（第 25 條）</b>：若直接榨取競爭對手的網站資料作為自家商業服務（例如台灣著名的 Lawsnote 爬取法源資訊資料庫案），主管機關可處 5 萬元以上 2,500 萬元以下罰鍰，並可能面臨民事上數千萬至上億元的損害賠償。</li></ul>';
   function warn(){
     var w=document.createElement('div');w.id='scrape-warn';
