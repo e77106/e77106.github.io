@@ -67,6 +67,7 @@
     if(getComputedStyle(p).position==='static')p.classList.add('wm-on');
     var mk=document.createElement('div');mk.className='wm-mark';p.appendChild(mk);var o={el:m,p:p,mk:mk};items.push(o);place(o);
     m.addEventListener('load',function(){place(o)});m.addEventListener('loadedmetadata',function(){place(o)});}
+  window.__wmAdd=function(m){delete m.dataset.wm;add(m);items.forEach(place);};
   function scan(){document.querySelectorAll('img,video').forEach(add);items.forEach(place);}
   if(document.readyState!=='loading')scan();else document.addEventListener('DOMContentLoaded',scan);
   window.addEventListener('load',scan);window.addEventListener('resize',function(){items.forEach(place)});
@@ -115,4 +116,38 @@
   document.addEventListener('dragstart', function (e) { if (e.target && e.target.tagName === 'IMG') e.preventDefault(); });
   document.addEventListener('copy', function (e) { if (!ok(e)) e.preventDefault(); });
   document.addEventListener('cut', function (e) { if (!ok(e)) e.preventDefault(); });
+})();
+
+/* 點擊看大圖（同一組可左右切換） */
+(function(){
+  var SEL='.sf img,.pimg img,.honors img,.ab-c figure img,.gc img';
+  var box,img,cap,list=[],i=0;
+  function isImgHref(a){return a&&/\.(jpe?g|png|webp|gif)(\?|$)/i.test(a.getAttribute('href')||'');}
+  function build(){
+    box=document.createElement('div');box.className='lbx';box.hidden=true;
+    box.innerHTML='<div class="lb-f"><img alt=""></div><div class="lb-c"></div><button class="lb-x" aria-label="關閉">×</button><button class="lb-p" aria-label="上一張">‹</button><button class="lb-n" aria-label="下一張">›</button>';
+    document.body.appendChild(box);img=box.querySelector('img');cap=box.querySelector('.lb-c');
+    box.addEventListener('click',function(e){
+      if(e.target.classList.contains('lb-p'))go(-1);else if(e.target.classList.contains('lb-n'))go(1);
+      else if(e.target===box||e.target.classList.contains('lb-x'))close();});
+    document.addEventListener('keydown',function(e){if(box.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1);});
+    var sx=null;box.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+    box.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)go(d<0?1:-1);sx=null});
+  }
+  function show(){var el=list[i],a=el.closest('a');
+    img.src=(isImgHref(a)?a.href:(el.currentSrc||el.src));img.alt=el.alt||'';
+    var fc=el.closest('figure');var t=fc&&fc.querySelector('figcaption,h3');cap.textContent=t?t.textContent.replace(/^\s*▶\s*/,''):(el.alt||'');
+    var m=list.length>1;box.querySelector('.lb-p').style.display=m?'':'none';box.querySelector('.lb-n').style.display=m?'':'none';
+    delete img.dataset.wm;var old=box.querySelector('.lb-f .wm-mark');if(old)old.remove();
+    img.onload=function(){if(window.__wmAdd)window.__wmAdd(img)};}
+  function go(d){i=(i+d+list.length)%list.length;show();}
+  function close(){box.hidden=true;document.documentElement.style.overflow='';}
+  document.addEventListener('click',function(e){
+    var el=e.target.closest&&e.target.closest('img');if(!el||!el.matches(SEL))return;
+    var a=el.closest('a');if(a&&!isImgHref(a))return;
+    e.preventDefault();if(!box)build();
+    var g=el.closest('.sfg,.pgrid,.honors,.ab-c')||document.body;
+    list=[].filter.call(g.querySelectorAll(SEL),function(x){var aa=x.closest('a');return !aa||isImgHref(aa)});
+    i=Math.max(0,list.indexOf(el));show();box.hidden=false;document.documentElement.style.overflow='hidden';
+  });
 })();

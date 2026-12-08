@@ -368,3 +368,18 @@ input,textarea,select,address,[data-copy],a[href^="tel:"]{-webkit-user-select:te
 @media (max-width:980px){.igb{min-height:40px;display:inline-flex;align-items:center}a.more{display:inline-block;padding:10px 0}}
 .areac a{position:relative;display:block}.areac .sold{position:absolute;top:8px;right:8px;background:#c62828;color:#fff;font-style:normal;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
 .sfg .sf.areac img{aspect-ratio:9/16;object-fit:contain;width:100%;height:auto;background:#111}
+/* 不裁切：縮圖完整顯示，點擊看大圖 */
+.sf img{object-fit:contain;background:#f3f3f3;cursor:zoom-in}
+.pimg img{object-fit:contain;background:#f3f3f3;cursor:zoom-in}
+.pcard:hover .pimg img{transform:none}
+.honors .sf img,.ab-c img{cursor:zoom-in}
+.lbx{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:16px}
+.lbx[hidden]{display:none}
+.lbx .lb-f{position:relative;max-width:50vw;max-height:84vh;line-height:0}
+.lbx .lb-f img{max-width:50vw;max-height:84vh;width:auto;height:auto;display:block;background:#fff}
+.lbx .lb-c{color:#fff;font-size:15px;margin-top:10px;text-align:center;max-width:90vw}
+.lbx button{position:absolute;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:28px;line-height:48px;cursor:pointer}
+.lbx .lb-x{top:14px;right:14px}.lbx .lb-p{left:14px;top:50%;margin-top:-24px}.lbx .lb-n{right:14px;top:50%;margin-top:-24px}
+.lbx button:hover{background:rgba(255,255,255,.3)}
+@media (max-width:980px){.lbx .lb-f,.lbx .lb-f img{max-width:94vw;max-height:78vh}.lbx .lb-p,.lbx .lb-n{top:auto;bottom:14px;margin:0}}
+.tcard img,.sc img{object-fit:contain}.tcard:hover img{transform:none}

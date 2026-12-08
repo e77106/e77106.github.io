@@ -30,4 +30,4 @@ var tr=document.querySelector('.track');if(tr){function step(d){var w=tr.firstEl
 var ln=document.querySelectorAll('.top nav a[href^="#"]');if(ln.length&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)ln.forEach(function(a){a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-45% 0px -50% 0px'});ln.forEach(function(a){var x=document.querySelector(a.getAttribute('href'));if(x)io.observe(x)})}
 })();
 </script>
-<script>document.querySelectorAll("a.pimg").forEach(function(a){a.target="_blank";a.rel="noopener"})</script></body></html>
+</body></html>
