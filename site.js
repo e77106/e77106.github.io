@@ -151,3 +151,18 @@
     i=Math.max(0,list.indexOf(el));show();box.hidden=false;document.documentElement.style.overflow='hidden';
   });
 })();
+
+/* 瀑布流：保留由左到右順序，依原始比例排列 */
+(function(){
+  var SEL='.sfg:not(.c1),.pgrid,.tgrid,.sgrid4';
+  function lay(){document.querySelectorAll(SEL).forEach(function(g){
+    if(g.closest('.honors'))return;g.classList.add('msn');
+    var cg=parseFloat(getComputedStyle(g).columnGap)||14;
+    [].forEach.call(g.children,function(c){c.style.marginBottom=cg+'px';c.style.gridRowEnd='span '+Math.ceil(c.getBoundingClientRect().height+cg);});
+  });}
+  var t;function soon(){clearTimeout(t);t=setTimeout(lay,60);}
+  if(document.readyState!=='loading')lay();else document.addEventListener('DOMContentLoaded',lay);
+  window.addEventListener('load',lay);window.addEventListener('resize',soon);
+  document.addEventListener('load',function(e){if(e.target.tagName==='IMG'||e.target.tagName==='VIDEO')soon();},true);
+  document.addEventListener('loadedmetadata',soon,true);
+})();

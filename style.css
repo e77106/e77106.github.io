@@ -385,3 +385,9 @@ input,textarea,select,address,[data-copy],a[href^="tel:"]{-webkit-user-select:te
 .tcard img,.sc img{object-fit:contain}.tcard:hover img{transform:none}
 
 .os-cta{margin:6px 0 16px}.os-cta a{display:inline-block;background:var(--green);color:#fff!important;font-weight:700;font-size:17px;padding:12px 22px;border-radius:999px;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.15)}.os-cta a:hover{filter:brightness(1.1)}
+/* 依原始比例排列（瀑布流），不加灰邊黑邊 */
+.msn{grid-auto-rows:1px;row-gap:0!important;align-items:start}
+.msn>*{margin-bottom:14px}
+.sf img,.sfg .sf.areac img,.sf video{aspect-ratio:auto!important;height:auto;object-fit:fill;background:none}
+.pimg{aspect-ratio:auto!important;height:auto}.pimg img,.pimg video{height:auto!important;aspect-ratio:auto;object-fit:fill;background:none}
+.tcard,.sc{aspect-ratio:auto!important}.tcard img,.sc img{height:auto!important;display:block;object-fit:fill}
